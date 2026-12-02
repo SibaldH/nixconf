@@ -9,6 +9,7 @@
     {
       imports = [
         self.nixosModules.profile-desktop
+        self.nixosModules.desktop-kicad
       ];
 
       nixpkgs.config.allowUnfreePredicate =
