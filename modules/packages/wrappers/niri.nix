@@ -40,7 +40,7 @@
                 scale = 1.0;
                 position = _: {
                   props = {
-                    x = 4000;
+                    x = 1440;
                     y = 0;
                   };
                 };
@@ -81,6 +81,17 @@
               };
             };
 
+            switch-events = {
+              lid-close = {
+                spawn = [
+                  "${noctaliaExe}"
+                  "msg"
+                  "session"
+                  "lock-and-suspend"
+                ];
+              };
+            };
+
             binds = {
               "Mod+Return" = _: {
                 props.hotkey-overlay-title = "Open a Terminal: ${self'.packages.kitty.pname}";
@@ -89,7 +100,7 @@
               "Mod+Shift+Slash" = _: { content.show-hotkey-overlay = _: { }; };
               "Mod+Space" = _: {
                 props.hotkey-overlay-title = "Open Launcher";
-                content.spawn-sh = "${noctaliaExe} ipc call launcher toggle";
+                content.spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
               };
               "Mod+E" = _: {
                 props.hotkey-overlay-title = "Open Yazi";
@@ -102,8 +113,14 @@
 
               "Mod+Shift+Q" = _: {
                 props.hotkey-overlay-title = "Lock screen";
-                content.spawn-sh = "${noctaliaExe} ipc call lockScreen lock";
+                content.spawn-sh = "${noctaliaExe} msg session lock";
               };
+              "Mod+Ctrl+Q" = _: {
+                props.hotkey-overlay-title = "Toggle Session Menu";
+                content.spawn-sh = "${noctaliaExe} msg panel-toggle session";
+              };
+
+              "Mod+V" = _: { content.spawn-sh = "${noctaliaExe} msg panel-toggle clipboard"; };
               "Mod+Q" = _: { content.close-window = _: { }; };
               "Mod+F" = _: { content.maximize-column = _: { }; };
               "Mod+G" = _: { content.fullscreen-window = _: { }; };
@@ -130,6 +147,16 @@
               "Mod+Shift+K" = _: { content.move-column-to-workspace-up = _: { }; };
               "Mod+Shift+J" = _: { content.move-column-to-workspace-down = _: { }; };
 
+              "Mod+Ctrl+H" = _: { content.focus-monitor-left = _: { }; };
+              "Mod+Ctrl+L" = _: { content.focus-monitor-right = _: { }; };
+              "Mod+Ctrl+K" = _: { content.focus-monitor-up = _: { }; };
+              "Mod+Ctrl+J" = _: { content.focus-monitor-down = _: { }; };
+
+              "Mod+Ctrl+Shift+H" = _: { content.move-column-to-monitor-left = _: { }; };
+              "Mod+Ctrl+Shift+L" = _: { content.move-column-to-monitor-right = _: { }; };
+              "Mod+Ctrl+Shift+K" = _: { content.move-column-to-monitor-up = _: { }; };
+              "Mod+Ctrl+Shift+J" = _: { content.move-column-to-monitor-down = _: { }; };
+
               "Mod+1" = _: { content.focus-workspace = "w0"; };
               "Mod+2" = _: { content.focus-workspace = "w1"; };
               "Mod+3" = _: { content.focus-workspace = "w2"; };
@@ -154,55 +181,46 @@
 
               "XF86AudioRaiseVolume" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+";
+                content.spawn-sh = "${noctaliaExe} msg volume-up";
               };
               "XF86AudioLowerVolume" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-";
+                content.spawn-sh = "${noctaliaExe} msg volume-down";
               };
               "XF86AudioMute" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+                content.spawn-sh = "${noctaliaExe} msg volume-mute";
               };
               "XF86AudioMicMute" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+                content.spawn-sh = "${noctaliaExe} msg mic-mute";
               };
 
               "XF86AudioPlay" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "${pkgs.playerctl} play-pause";
+                content.spawn-sh = "${noctaliaExe} msg media toggle";
               };
               "XF86AudioStop" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "${pkgs.playerctl} stop";
+                content.spawn-sh = "${noctaliaExe} msg media stop";
               };
               "XF86AudioPrev" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "${pkgs.playerctl} previous";
+                content.spawn-sh = "${noctaliaExe} msg media previous";
               };
               "XF86AudioNext" = _: {
                 props.allow-when-locked = true;
-                content.spawn-sh = "${pkgs.playerctl} next";
+                content.spawn-sh = "${noctaliaExe} msg media next";
               };
 
               "XF86MonBrightnessUp" = _: {
                 props.allow-when-locked = true;
-                content.spawn = [
-                  "${pkgs.brightnessctl}"
-                  "--class=backlight"
-                  "set"
-                  "+10%"
-                ];
+                content.spawn-sh = "${noctaliaExe} msg brightness-up all 0.05";
               };
+
               "XF86MonBrightnessDown" = _: {
                 props.allow-when-locked = true;
-                content.spawn = [
-                  "${pkgs.brightnessctl}"
-                  "--class=backlight"
-                  "set"
-                  "10%-"
-                ];
+                content.spawn-sh = "${noctaliaExe} msg brightness-down all 0.05";
               };
             };
           };
