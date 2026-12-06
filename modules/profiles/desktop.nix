@@ -22,6 +22,7 @@
         self.nixosModules.services-nas
         self.nixosModules.services-udisk2
         self.nixosModules.services-printing
+        self.nixosModules.services-tailscale
       ];
 
     };
