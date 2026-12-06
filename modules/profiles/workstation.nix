@@ -28,6 +28,8 @@
         self'.packages.kicad
 
         pkgs.vlc
+        pkgs.davinci-resolve
+        pkgs.obs-studio
         # pkgs.libreoffice
         pkgs.onlyoffice-desktopeditors
         pkgs.signal-desktop
