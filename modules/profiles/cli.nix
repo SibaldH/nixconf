@@ -20,6 +20,7 @@
         bat
         fzf
         btop
+        unzip
       ];
     };
 }
