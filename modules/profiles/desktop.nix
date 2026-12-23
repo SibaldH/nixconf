@@ -6,6 +6,8 @@
       imports = [
         self.nixosModules.profile-cli
 
+        self.nixosModules.base-nix-ld
+
         self.nixosModules.hardware-audio
         self.nixosModules.hardware-graphics
 
