@@ -58,6 +58,14 @@
                   siteMonitor = "http://127.0.0.1:7912/api/v1/health";
                 };
               }
+              {
+                "Website" = {
+                  icon = "caddy.png";
+                  href = "https://${config.nixconf.domain}";
+                  description = "Public website";
+                  siteMonitor = "https://${config.nixconf.domain}";
+                };
+              }
             ];
           }
           {

@@ -27,6 +27,12 @@
           description = "Hostname for this machine.";
         };
 
+        domain = lib.mkOption {
+          type = lib.types.str;
+          example = "example.com";
+          description = "Public domain name of the website.";
+        };
+
         tailnet = lib.mkOption {
           type = lib.types.str;
           example = "yak-bebop.ts.net";

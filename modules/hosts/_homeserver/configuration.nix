@@ -19,5 +19,6 @@
     user = "jay";
     hostName = "homeserver";
     tailnet = "tail928606.ts.net";
+    domain = "a-cote.be";
   };
 }
