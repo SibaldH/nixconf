@@ -18,6 +18,8 @@
         self.nixosModules.services-openssh
         self.nixosModules.services-tailscale
         self.nixosModules.services-uptime-kuma
+        self.nixosModules.services-nextcloud
+        self.nixosModules.services-euro-office
       ];
 
       # base-users sets a publicly known initialPassword, so SSH must be key-only.

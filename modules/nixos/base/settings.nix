@@ -26,6 +26,12 @@
           type = lib.types.str;
           description = "Hostname for this machine.";
         };
+
+        tailnet = lib.mkOption {
+          type = lib.types.str;
+          example = "yak-bebop.ts.net";
+          description = "Tailscale tailnet DNS name, used for HTTPS service addresses.";
+        };
       };
     };
 }
