@@ -32,7 +32,7 @@
         pkgs.davinci-resolve
         pkgs.obs-studio
         # pkgs.libreoffice
-        pkgs.onlyoffice-desktopeditors
+        pkgs.euro-office-desktopeditors
         pkgs.signal-desktop
         pkgs.librewolf
         pkgs.ferdium
