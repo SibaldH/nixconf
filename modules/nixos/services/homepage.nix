@@ -1,0 +1,106 @@
+{ self, ... }: {
+  # Start page with links to everything on this server: http://<hostName>
+  flake.nixosModules.services-homepage =
+    {
+      config,
+      ...
+    }:
+    let
+      inherit (config.nixconf) hostName;
+      fqdn = "${hostName}.${config.nixconf.tailnet}";
+      port = 3002;
+    in
+    {
+      services.homepage-dashboard = {
+        enable = true;
+        listenPort = port;
+        allowedHosts = "${hostName},${fqdn}";
+
+        settings = {
+          title = hostName;
+          headerStyle = "clean";
+          statusStyle = "dot";
+        };
+
+        widgets = [
+          {
+            resources = {
+              cpu = true;
+              memory = true;
+              disk = "/";
+            };
+          }
+          {
+            search = {
+              provider = "duckduckgo";
+              target = "_blank";
+            };
+          }
+        ];
+
+        # href is opened by the browser, siteMonitor is checked from the server.
+        services = [
+          {
+            "Apps" = [
+              {
+                "Nextcloud" = {
+                  icon = "nextcloud.png";
+                  href = "https://${fqdn}";
+                  description = "Files and documents";
+                  siteMonitor = "http://127.0.0.1:8080/status.php";
+                };
+              }
+              {
+                "Spoolman" = {
+                  icon = "spoolman.png";
+                  href = "http://${hostName}:7912";
+                  description = "3D printer filament";
+                  siteMonitor = "http://127.0.0.1:7912/api/v1/health";
+                };
+              }
+            ];
+          }
+          {
+            "System" = [
+              {
+                "Uptime Kuma" = {
+                  icon = "uptime-kuma.png";
+                  href = "http://${hostName}:3001";
+                  description = "Monitoring";
+                  siteMonitor = "http://127.0.0.1:3001";
+                };
+              }
+              {
+                "Tailscale" = {
+                  icon = "tailscale.png";
+                  href = "https://login.tailscale.com/admin/machines";
+                  description = "Devices and network";
+                };
+              }
+            ];
+          }
+        ];
+      };
+
+      # Plain HTTP so the short name works; Tailscale encrypts the traffic.
+      systemd.services.tailscale-serve-homepage = {
+        description = "Homepage on http://${hostName}";
+        after = [
+          "tailscaled.service"
+          "tailscale-serve-nextcloud.service"
+          "tailscale-serve-euro-office.service"
+        ];
+        wants = [ "tailscaled.service" ];
+        wantedBy = [ "multi-user.target" ];
+        startLimitIntervalSec = 0;
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${config.services.tailscale.package}/bin/tailscale serve --bg --http=80 http://127.0.0.1:${toString port}";
+          TimeoutStartSec = 60;
+          Restart = "on-failure";
+          RestartSec = 30;
+        };
+      };
+    };
+}
