@@ -21,6 +21,7 @@
         self.nixosModules.services-nextcloud
         self.nixosModules.services-euro-office
         self.nixosModules.services-homepage
+        self.nixosModules.services-spoolman
       ];
 
       # base-users sets a publicly known initialPassword, so SSH must be key-only.

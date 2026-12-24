@@ -8,13 +8,13 @@
     {
       services.spoolman = {
         enable = true;
-        # Optional settings (these are the defaults):
-        # listen = "127.0.0.1";   # only reachable from this laptop
-        # port = 7912;
-        # openFirewall = false;
-        # environment = {
-        #   SPOOLMAN_AUTOMATIC_BACKUP = "TRUE";
-        # };
+        listen = "0.0.0.0"; # default is 127.0.0.1, only reachable from the server itself
+        environment = {
+          SPOOLMAN_AUTOMATIC_BACKUP = "TRUE";
+        };
       };
+
+      # Spoolman has no login, so only open it to Tailscale devices.
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ config.services.spoolman.port ];
     };
 }
