@@ -8,7 +8,7 @@
       ...
     }:
     let
-      inherit (config.nixconf) user domain;
+      inherit (config.nixconf) domain;
       root = "/srv/website";
       port = 8081;
     in
@@ -51,8 +51,6 @@
         };
       };
 
-      # The main user uploads the site with rsync, Caddy only reads it.
-      systemd.tmpfiles.rules = [ "d ${root} 0755 ${user} users -" ];
       environment.systemPackages = [ pkgs.rsync ];
     };
 }

@@ -23,6 +23,7 @@
         self.nixosModules.services-homepage
         self.nixosModules.services-spoolman
         self.nixosModules.services-website
+        self.nixosModules.services-website-sftp
       ];
 
       # base-users sets a publicly known initialPassword, so SSH must be key-only.
