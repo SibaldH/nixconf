@@ -18,6 +18,40 @@
           {
             spawn-at-startup = [
               (lib.getExe self'.packages.noctalia)
+              "spotify"
+              "proton-mail"
+              "ferdium"
+              "signal-desktop"
+              # Named workspaces come first (1: music, 2: social), so land on the first dynamic one.
+              [
+                "niri"
+                "msg"
+                "action"
+                "focus-workspace"
+                "3"
+              ]
+            ];
+
+            # Named workspaces always exist and sit before the dynamic ones.
+            # The wrapper emits them alphabetically, which sets their order.
+            workspaces = {
+              "music" = _: { };
+              "social" = _: { };
+            };
+
+            window-rules = [
+              {
+                matches = [ { app-id = "^spotify$"; } ];
+                open-on-workspace = "music";
+              }
+              {
+                matches = [
+                  { app-id = "^proton-mail$"; }
+                  { app-id = "^ferdium$"; }
+                  { app-id = "^signal$"; }
+                ];
+                open-on-workspace = "social";
+              }
             ];
 
             xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
@@ -157,27 +191,27 @@
               "Mod+Ctrl+Shift+K" = _: { content.move-column-to-monitor-up = _: { }; };
               "Mod+Ctrl+Shift+J" = _: { content.move-column-to-monitor-down = _: { }; };
 
-              "Mod+1" = _: { content.focus-workspace = "w0"; };
-              "Mod+2" = _: { content.focus-workspace = "w1"; };
-              "Mod+3" = _: { content.focus-workspace = "w2"; };
-              "Mod+4" = _: { content.focus-workspace = "w3"; };
-              "Mod+5" = _: { content.focus-workspace = "w4"; };
-              "Mod+6" = _: { content.focus-workspace = "w5"; };
-              "Mod+7" = _: { content.focus-workspace = "w6"; };
-              "Mod+8" = _: { content.focus-workspace = "w7"; };
-              "Mod+9" = _: { content.focus-workspace = "w8"; };
-              "Mod+0" = _: { content.focus-workspace = "w9"; };
+              "Mod+1" = _: { content.focus-workspace = 1; };
+              "Mod+2" = _: { content.focus-workspace = 2; };
+              "Mod+3" = _: { content.focus-workspace = 3; };
+              "Mod+4" = _: { content.focus-workspace = 4; };
+              "Mod+5" = _: { content.focus-workspace = 5; };
+              "Mod+6" = _: { content.focus-workspace = 6; };
+              "Mod+7" = _: { content.focus-workspace = 7; };
+              "Mod+8" = _: { content.focus-workspace = 8; };
+              "Mod+9" = _: { content.focus-workspace = 9; };
+              "Mod+0" = _: { content.focus-workspace = 10; };
 
-              "Mod+Shift+1" = _: { content.move-column-to-workspace = "w0"; };
-              "Mod+Shift+2" = _: { content.move-column-to-workspace = "w1"; };
-              "Mod+Shift+3" = _: { content.move-column-to-workspace = "w2"; };
-              "Mod+Shift+4" = _: { content.move-column-to-workspace = "w3"; };
-              "Mod+Shift+5" = _: { content.move-column-to-workspace = "w4"; };
-              "Mod+Shift+6" = _: { content.move-column-to-workspace = "w5"; };
-              "Mod+Shift+7" = _: { content.move-column-to-workspace = "w6"; };
-              "Mod+Shift+8" = _: { content.move-column-to-workspace = "w7"; };
-              "Mod+Shift+9" = _: { content.move-column-to-workspace = "w8"; };
-              "Mod+Shift+0" = _: { content.move-column-to-workspace = "w9"; };
+              "Mod+Shift+1" = _: { content.move-column-to-workspace = 1; };
+              "Mod+Shift+2" = _: { content.move-column-to-workspace = 2; };
+              "Mod+Shift+3" = _: { content.move-column-to-workspace = 3; };
+              "Mod+Shift+4" = _: { content.move-column-to-workspace = 4; };
+              "Mod+Shift+5" = _: { content.move-column-to-workspace = 5; };
+              "Mod+Shift+6" = _: { content.move-column-to-workspace = 6; };
+              "Mod+Shift+7" = _: { content.move-column-to-workspace = 7; };
+              "Mod+Shift+8" = _: { content.move-column-to-workspace = 8; };
+              "Mod+Shift+9" = _: { content.move-column-to-workspace = 9; };
+              "Mod+Shift+0" = _: { content.move-column-to-workspace = 10; };
 
               "XF86AudioRaiseVolume" = _: {
                 props.allow-when-locked = true;
