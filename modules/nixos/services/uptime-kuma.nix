@@ -13,6 +13,7 @@
         };
       };
 
-      networking.firewall.allowedTCPPorts = [ 3001 ];
+      # Only open it to Tailscale devices.
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 3001 ];
     };
 }
