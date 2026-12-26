@@ -8,6 +8,8 @@
     in
     {
       users = {
+        # No password here, since this repository is public. On a new install, set
+        # one before the first boot: nixos-enter --root /mnt -c 'passwd <user>'
         users.${user} = {
           isNormalUser = true;
           shell = pkgs.bash;
@@ -19,7 +21,6 @@
             "adbusers"
             "ydotool"
           ];
-          initialPassword = "root";
         };
       };
     };
