@@ -26,13 +26,6 @@
         self.nixosModules.services-website-sftp
       ];
 
-      # base-users sets a publicly known initialPassword, so SSH must be key-only.
-      services.openssh.settings = {
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-        PermitRootLogin = "no";
-      };
-
       environment.systemPackages = with pkgs; [
         curl
         wget
