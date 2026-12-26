@@ -2,6 +2,12 @@
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspKeymaps", { clear = true }),
 	callback = function(ev)
+		-- Copilot attaches to nearly every file but only offers suggestions
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		if client and client.name == "copilot" then
+			return
+		end
+
 		local bufnr = ev.buf
 		local map = function(mode, lhs, rhs, desc)
 			vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
