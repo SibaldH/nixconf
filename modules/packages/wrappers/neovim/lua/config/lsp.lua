@@ -54,18 +54,27 @@ vim.lsp.config("tinymist", {
 	},
 })
 
+-- The board comes from the sketch's sketch.yaml (see plugins/arduino.lua);
+-- without it the server would assume an Uno and flag ESP32 code as errors.
 vim.lsp.config("arduino_language_server", {
-	cmd = {
-		"arduino-language-server",
-		"-cli",
-		"arduino-cli",
-		"-cli-config",
-		vim.fn.expand("~/.arduino15/arduino-cli.yaml"),
-		"-clangd",
-		"clangd",
-	},
+	cmd = function(dispatchers, config)
+		local arduino = require("plugins.arduino")
+		local cmd = { "arduino-language-server", "-cli", "arduino-cli", "-clangd", "clangd" }
+		local fqbn = arduino.fqbn(config.root_dir)
+		if fqbn then
+			vim.list_extend(cmd, { "-fqbn", fqbn })
+		end
+		local cli_config = vim.fn.expand("~/.arduino15/arduino-cli.yaml")
+		if vim.uv.fs_stat(cli_config) then
+			vim.list_extend(cmd, { "-cli-config", cli_config })
+		end
+		return vim.lsp.rpc.start(cmd, dispatchers, { cwd = config.root_dir })
+	end,
 	filetypes = { "arduino" },
-	root_markers = { "sketch.yaml", ".git" },
+	-- the sketch folder, never a surrounding git repo
+	root_dir = function(bufnr, on_dir)
+		on_dir(require("plugins.arduino").sketch_dir(bufnr))
+	end,
 })
 
 -- Enable: activates for the server's filetypes

@@ -20,6 +20,7 @@ require("config.keymaps")
 require("config.autocmds")
 require("config.lsp")
 
+require("plugins.colorscheme")
 require("plugins.treesitter")
 require("plugins.fidget")
 require("plugins.telescope")
