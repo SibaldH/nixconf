@@ -2,13 +2,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # FreeCAD 26.3 (https://github.com/NixOS/nixpkgs/pull/597281), see
-    # modules/packages/wrappers/freecad.nix
-    nixpkgs-freecad = {
-      url = "github:NixOS/nixpkgs/e28d9c7eb6bfffeccdeed9f0ca261f768d981c48";
-      flake = false;
-    };
-
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 

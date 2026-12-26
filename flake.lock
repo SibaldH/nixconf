@@ -279,23 +279,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-freecad": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796403376,
-        "narHash": "sha256-qQecsuKU9xCk7g/opZqDQBO1SS7z8pzx4bU9T4IE/3Q=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "e28d9c7eb6bfffeccdeed9f0ca261f768d981c48",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "e28d9c7eb6bfffeccdeed9f0ca261f768d981c48",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -339,7 +322,6 @@
         "import-tree": "import-tree",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-freecad": "nixpkgs-freecad",
         "noctalia": "noctalia",
         "rust-overlay": "rust-overlay_2",
         "wrapper-modules": "wrapper-modules"
