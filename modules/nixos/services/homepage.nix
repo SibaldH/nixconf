@@ -51,6 +51,14 @@
                 };
               }
               {
+                "Forgejo" = {
+                  icon = "forgejo.png";
+                  href = "https://${fqdn}:3443";
+                  description = "Git repositories";
+                  siteMonitor = "http://127.0.0.1:3000/api/healthz";
+                };
+              }
+              {
                 "Spoolman" = {
                   icon = "spoolman.png";
                   href = "http://${hostName}:7912";
@@ -97,6 +105,7 @@
           "tailscaled.service"
           "tailscale-serve-nextcloud.service"
           "tailscale-serve-euro-office.service"
+          "tailscale-serve-forgejo.service"
         ];
         wants = [ "tailscaled.service" ];
         wantedBy = [ "multi-user.target" ];
