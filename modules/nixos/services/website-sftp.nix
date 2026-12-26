@@ -1,5 +1,6 @@
 { self, ... }: {
-  # SFTP access to the website files, for the frontend developer and the main user.
+  # SFTP access to the website files, for the keys in nixconf.sftpKeys.
+  # The main user uploads through this account too, so all files have one owner.
   # This account only sees /srv and can't run commands or reach other services.
   flake.nixosModules.services-website-sftp =
     {
@@ -8,7 +9,6 @@
       ...
     }:
     let
-      inherit (config.nixconf) user;
       root = "/srv/website";
       account = "frontend";
     in
@@ -17,12 +17,7 @@
       users.users.${account} = {
         isSystemUser = true;
         group = account;
-        openssh.authorizedKeys.keys = [
-          # EDIT: the developer's public key, one line per device
-          "ssh-ed25519 CHANGE-ME frontend-developer"
-        ]
-        # The main user uploads through this account too, so all files have one owner.
-        ++ config.users.users.${user}.openssh.authorizedKeys.keys;
+        openssh.authorizedKeys.keys = config.nixconf.sftpKeys;
       };
 
       systemd.tmpfiles.settings."10-website".${root} = {
