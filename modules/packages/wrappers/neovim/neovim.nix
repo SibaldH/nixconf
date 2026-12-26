@@ -1,7 +1,18 @@
 { inputs, ... }:
 {
   perSystem =
-    { pkgs, ... }:
+    { system, ... }:
+    let
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (inputs.nixpkgs.lib.getName pkg) [
+            "claude-code"
+            "copilot-language-server"
+          ];
+      };
+    in
     {
       packages.neovim = inputs.wrapper-modules.wrappers.neovim.wrap {
         inherit pkgs;
@@ -22,6 +33,7 @@
           harpoon2
           mini-nvim
           conform-nvim
+          claudecode-nvim
         ];
 
         # Tools on PATH for this neovim only. They go after the existing PATH,
@@ -66,6 +78,10 @@
           arduino-language-server # wraps clangd for .ino files
           clang-tools # provides clangd
           avrdude
+
+          # AI
+          copilot-language-server # inline suggestions
+          claude-code # chat
         ];
 
         # Available in lua via the generated info plugin
