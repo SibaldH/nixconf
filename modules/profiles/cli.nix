@@ -21,6 +21,7 @@
         fzf
         btop
         unzip
+        gh
       ];
     };
 }
