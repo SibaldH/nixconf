@@ -1,0 +1,10 @@
+[package]
+name = "nixos-updater"
+version = "0.1.0"
+edition = "2024"
+description = "One-button page that starts nixos-update.service and shows how it went"
+
+[dependencies]
+
+[profile.release]
+strip = true

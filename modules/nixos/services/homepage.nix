@@ -87,6 +87,28 @@
                 };
               }
               {
+                "Update server" = {
+                  icon = "nixos.png";
+                  href = "http://${hostName}:3003";
+                  description = "Pull the latest config, build and switch";
+                  widget = {
+                    type = "customapi";
+                    url = "http://127.0.0.1:3003/status.json";
+                    refreshInterval = 10000;
+                    mappings = [
+                      {
+                        field = "state";
+                        label = "Last update";
+                      }
+                      {
+                        field = "revision";
+                        label = "Commit";
+                      }
+                    ];
+                  };
+                };
+              }
+              {
                 "Tailscale" = {
                   icon = "tailscale.png";
                   href = "https://login.tailscale.com/admin/machines";

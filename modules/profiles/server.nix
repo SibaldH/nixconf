@@ -23,6 +23,7 @@
         self.nixosModules.services-homepage
         self.nixosModules.services-spoolman
         self.nixosModules.services-forgejo
+        self.nixosModules.services-updater
         self.nixosModules.services-website
         self.nixosModules.services-website-sftp
       ];
