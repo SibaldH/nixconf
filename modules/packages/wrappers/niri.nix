@@ -145,6 +145,11 @@
                 ];
               };
 
+              "Mod+B" = _: {
+                props.hotkey-overlay-title = "App Launcher (which-key)";
+                content.spawn = lib.getExe self'.packages.which-key-apps;
+              };
+
               "Mod+Shift+Q" = _: {
                 props.hotkey-overlay-title = "Lock screen";
                 content.spawn-sh = "${noctaliaExe} msg session lock";
