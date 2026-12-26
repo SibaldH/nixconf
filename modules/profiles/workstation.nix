@@ -26,6 +26,7 @@
         self'.packages.lutris
         self'.packages.zathura
         self'.packages.kicad
+        self'.packages.freecad
 
         pkgs.vlc
         pkgs.davinci-resolve
@@ -36,7 +37,6 @@
         pkgs.librewolf
         pkgs.ferdium
         pkgs.spotify
-        pkgs.freecad
         # pkgs.zotero
         pkgs.mpv
         pkgs.orca-slicer
