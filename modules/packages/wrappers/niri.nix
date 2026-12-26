@@ -175,6 +175,15 @@
               "Print" = _: { content.screenshot = _: { }; };
               "Ctrl+Print" = _: { content.screenshot-screen = _: { }; };
               "Alt+Print" = _: { content.screenshot-window = _: { }; };
+              # Copy code anywhere, then Shift+Print: it is replaced by an image of it.
+              "Shift+Print" = _: {
+                props.hotkey-overlay-title = "Code snippet from clipboard";
+                content.spawn = [
+                  (lib.getExe self'.packages.snip)
+                  "-c"
+                  "-N"
+                ];
+              };
 
               "Mod+H" = _: { content.focus-column-left = _: { }; };
               "Mod+L" = _: { content.focus-column-right = _: { }; };

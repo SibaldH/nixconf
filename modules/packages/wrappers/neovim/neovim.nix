@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   perSystem =
-    { system, ... }:
+    { system, self', ... }:
     let
       pkgs = import inputs.nixpkgs {
         inherit system;
@@ -84,6 +84,9 @@
           # AI
           copilot-language-server # inline suggestions
           claude-code # chat
+
+          # Code snippet images (lua/plugins/snip.lua)
+          self'.packages.snip
         ];
 
         # Available in lua via the generated info plugin

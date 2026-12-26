@@ -26,6 +26,7 @@
         self'.packages.lutris
         self'.packages.zathura
         self'.packages.kicad
+        self'.packages.snip
 
         pkgs.vlc
         pkgs.davinci-resolve
