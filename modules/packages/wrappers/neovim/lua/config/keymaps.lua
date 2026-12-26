@@ -10,7 +10,7 @@ local map = vim.keymap.set
 map("n", "<leader>w", "<cmd>w<cr>", { desc = "Write file" })
 map("n", "<leader>W", "<cmd>wa<cr>", { desc = "Write all files" })
 map("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
-map("n", "<leader>Q", "<cmd>qa!<cr>", { desc = "Quit all (force)" })
+map("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Quit all (asks if unsaved)" })
 map("n", "<leader>x", "<cmd>x<cr>", { desc = "Write and quit" })
 
 -- Editing quality-of-life
@@ -34,6 +34,7 @@ map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to +" })
 map({ "n", "x" }, "<leader>d", '"_d', { desc = "Delete to void" })
 map("n", "<leader>p", '"+p', { desc = "Paste from +" })
 map("n", "<leader>P", '"+P', { desc = "Paste before from +" })
+map("x", "<leader>p", '"+p', { desc = "Replace selection from +" })
 
 -- Substitute word under cursor
 map("n", "S", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>", { desc = "Substitute word under cursor" })
@@ -66,8 +67,8 @@ map("n", "<leader>so", "<C-w>o", { desc = "Only this window" })
 -- Resize splits
 map("n", "<M-h>", "<cmd>vertical resize -2<cr>", { desc = "Narrow window" })
 map("n", "<M-l>", "<cmd>vertical resize +2<cr>", { desc = "Widen window" })
-map("n", "<M-k>", "<cmd>resize -2<cr>", { desc = "Taller window" })
-map("n", "<M-j>", "<cmd>resize +2<cr>", { desc = "Shorter window" })
+map("n", "<M-k>", "<cmd>resize -2<cr>", { desc = "Shorter window" })
+map("n", "<M-j>", "<cmd>resize +2<cr>", { desc = "Taller window" })
 
 -- Buffers
 map("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer" })
@@ -81,10 +82,6 @@ map("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Alternate buffer" })
 
 -- Select last pasted / changed text
 map("n", "gp", "`[v`]", { desc = "Select last paste" })
-
--- Better indent in normal (optional muscle memory)
-map("n", ">", ">>", { desc = "Indent line" })
-map("n", "<", "<<", { desc = "Outdent line" })
 
 ---------------------------------------------------------------------------
 -- Insert → Normal

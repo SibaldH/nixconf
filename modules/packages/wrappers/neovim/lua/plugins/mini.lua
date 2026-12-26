@@ -58,6 +58,9 @@ require("mini.surround").setup({
 
 require("mini.pairs").setup()
 
+-- Completion popup while typing: <C-n>/<C-p> to choose, <C-y> to accept
+require("mini.completion").setup()
+
 require("mini.clue").setup({
 	triggers = {
 		-- Leader
@@ -105,6 +108,7 @@ require("mini.statusline").setup({
 	use_icons = true,
 	content = {
 		active = function()
+			local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
 			local git = MiniStatusline.section_git({ trunc_width = 75 })
 			local diff = MiniStatusline.section_diff({ trunc_width = 74 })
 			local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
@@ -113,6 +117,7 @@ require("mini.statusline").setup({
 			local harpoon = section_harpoon({ trunc_width = 100 })
 
 			return MiniStatusline.combine_groups({
+				{ hl = mode_hl, strings = { mode } },
 				{ hl = "MiniStatuslineDevinfo", strings = { git, diff, diagnostics } },
 				"%<",
 				{ hl = "MiniStatuslineFilename", strings = { filename } },
