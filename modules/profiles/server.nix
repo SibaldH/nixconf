@@ -22,6 +22,7 @@
         self.nixosModules.services-euro-office
         self.nixosModules.services-homepage
         self.nixosModules.services-spoolman
+        self.nixosModules.services-forgejo
         self.nixosModules.services-website
         self.nixosModules.services-website-sftp
       ];
