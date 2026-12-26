@@ -24,16 +24,8 @@
           conform-nvim
         ];
 
-        # Lazy until packadd / a lazy loader
-        specs.lazy = {
-          lazy = true;
-          data = with pkgs.vimPlugins; [
-            which-key-nvim
-            gitsigns-nvim
-          ];
-        };
-
-        # Tools on PATH for this neovim only
+        # Tools on PATH for this neovim only. They go after the existing PATH,
+        # so a project's dev shell still wins.
         runtimePkgs = with pkgs; [
           # search (already had)
           ripgrep
@@ -41,9 +33,11 @@
 
           # Rust
           rust-analyzer
-          # rustfmt / clippy: use rustup toolchain or:
-          # rustfmt
-          # clippy
+          cargo
+          rustc
+          clippy
+          rustfmt
+          stdenv.cc # linker for build scripts and proc macros
 
           # Nix
           nixd # or: nil

@@ -19,7 +19,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Optional defaults for every server
 vim.lsp.config("*", {
-	capabilities = vim.lsp.protocol.make_client_capabilities(),
+	capabilities = require("mini.completion").get_lsp_capabilities(),
 })
 
 -- Per-server settings (configs still come from nvim-lspconfig's lsp/ dir)
@@ -72,6 +72,7 @@ for _, name in ipairs({
 	"jsonls",
 	"ts_ls",
 	"tinymist",
+	"clangd",
 	"arduino_language_server",
 }) do
 	vim.lsp.enable(name)

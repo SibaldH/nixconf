@@ -17,7 +17,7 @@ vim.o.guicursor =
 ---------------------------------------------------------------------------
 -- UI
 ---------------------------------------------------------------------------
-vim.o.showmode = false -- statusline / plugin usually shows mode
+vim.o.showmode = false -- the statusline shows the mode
 vim.o.showcmd = true
 vim.o.cmdheight = 1
 vim.o.laststatus = 3 -- global statusline
@@ -114,7 +114,6 @@ vim.o.virtualedit = "block" -- free cursor in visual block
 vim.o.formatoptions = "jcroqlnt" -- sensible defaults; tweak as you like
 vim.opt.shortmess:append("c") -- quieter completion messages
 vim.opt.shortmess:append("I") -- no intro message
-vim.opt.iskeyword:append("-") -- treat kebab-case as one word
 
 ---------------------------------------------------------------------------
 -- Performance / diffs
@@ -124,6 +123,14 @@ vim.o.synmaxcol = 300 -- don't syntax-highlight super long lines
 vim.o.diffopt = "internal,filler,closeoff,linematch:60"
 
 ---------------------------------------------------------------------------
+-- Diagnostics
+---------------------------------------------------------------------------
+vim.diagnostic.config({
+	virtual_text = true, -- show messages beside the code
+	severity_sort = true, -- most severe first when a line has several
+})
+
+---------------------------------------------------------------------------
 -- Clipboard (optional — use keymaps for + register if you prefer)
 ---------------------------------------------------------------------------
 -- vim.o.clipboard = "unnamedplus" -- uncomment to sync with system clipboard always
@@ -131,5 +138,4 @@ vim.o.diffopt = "internal,filler,closeoff,linematch:60"
 ---------------------------------------------------------------------------
 -- Globals
 ---------------------------------------------------------------------------
-vim.g.rustfmt_autosave = 1
 vim.g.markdown_recommended_style = 0 -- don't force 4-space tabs in markdown

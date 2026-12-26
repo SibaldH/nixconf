@@ -31,4 +31,4 @@ oil.setup({
 	},
 })
 
-vim.keymap.set("n", "<leader>pv", oil.open, { desc = "Open oil file explorer" })
+vim.keymap.set("n", "-", oil.open, { desc = "Open oil file explorer" })
