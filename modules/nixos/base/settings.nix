@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.base-settings =
-    { lib, ... }:
+    { lib, config, ... }:
     {
       options.nixconf = {
         user = lib.mkOption {
@@ -37,6 +37,16 @@
           type = lib.types.str;
           example = "yak-bebop.ts.net";
           description = "Tailscale tailnet DNS name, used for HTTPS service addresses.";
+        };
+
+        sftpKeys = lib.mkOption {
+          type = lib.types.listOf lib.types.singleLineStr;
+          default = config.users.users.${config.nixconf.user}.openssh.authorizedKeys.keys;
+          defaultText = lib.literalMD "the main user's own SSH keys";
+          description = ''
+            SSH public keys that may upload website files over SFTP.
+            Setting this replaces the default, so list the main user's keys again to keep them.
+          '';
         };
       };
     };
