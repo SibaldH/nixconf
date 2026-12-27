@@ -16,6 +16,15 @@ end = [
 margin_edge = 10
 start = [ "launcher", "wallpaper", "workspaces", "media", "gamermode", "status_2" ]
 
+# Let the shell own the notification sound so Do Not Disturb silences it too
+# (apps that play their own sound can't see DND; turn their in-app sounds off).
+[audio]
+enable_sounds = true
+enable_notification_sounds = true
+enable_volume_sounds = false
+enable_power_sounds = false
+enable_screenshot_sounds = false
+
 [battery]
 warning_threshold = 0
 
