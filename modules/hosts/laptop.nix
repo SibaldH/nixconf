@@ -20,6 +20,7 @@
 
       modules = [
         self.nixosModules.profile-workstation
+        inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
 
         ./_laptop/hardware.nix
         ./_laptop/configuration.nix
