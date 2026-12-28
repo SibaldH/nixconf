@@ -8,6 +8,8 @@
         self.nixosModules.profile-minimal
         self.nixosModules.base-direnv
         self.nixosModules.services-yubikey
+        self.nixosModules.services-ssh-client
+        self.nixosModules.base-git
       ];
 
       programs.ydotool.enable = true;

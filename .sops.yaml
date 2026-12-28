@@ -1,0 +1,20 @@
+# Who can decrypt which secrets file. Host keys come from each host's
+# /etc/ssh/ssh_host_ed25519_key.pub via `ssh-to-age`. After changing a
+# recipient, run `sops updatekeys secrets/<file>.yaml` for every file.
+keys:
+  # TODO: admin YubiKeys, from `age-plugin-yubikey --list`
+  # - &yubikey age1yubikey1...
+  # - &yubikey_green age1yubikey1...
+  - &laptop age1ahgwjp3xr4cj3zx2ytgn30kg4c8eghyaaspwptx37j9f8djmmcqq30k8rt
+  - &testserver age19c5ltxc5drwuczle2jgnvk7z997hwafk7jd3qh47rd7t748xtuhsyzmndr
+
+creation_rules:
+  - path_regex: secrets/laptop\.yaml$
+    key_groups:
+      - age: [*laptop]
+  - path_regex: secrets/testserver\.yaml$
+    key_groups:
+      - age: [*testserver]
+  - path_regex: secrets/common\.yaml$
+    key_groups:
+      - age: [*laptop, *testserver]

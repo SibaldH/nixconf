@@ -14,6 +14,7 @@
         self.nixosModules.base-bluetooth
         self.nixosModules.base-shell
         self.nixosModules.base-nh
+        self.nixosModules.base-sops
 
         ## services
         self.nixosModules.services-openssh
