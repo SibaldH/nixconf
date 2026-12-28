@@ -29,8 +29,25 @@ require("diffview").setup({
 })
 
 local neogit = require("neogit")
+-- Neogit opens as a centered float like the terminal (lua/plugins/terminal.lua);
+-- q closes it. Diffview can only open a tab: <leader>gq closes it.
+local float = { kind = "floating" }
 neogit.setup({
-	kind = "tab",
+	kind = "floating",
+	floating = {
+		relative = "editor",
+		width = 0.8,
+		height = 0.8,
+		style = "minimal",
+		border = "rounded",
+	},
+	-- Every view below defaults to a tab
+	commit_editor = float,
+	commit_select_view = float,
+	log_view = float,
+	reflog_view = float,
+	stash = float,
+	refs_view = float,
 	integrations = {
 		diffview = true, -- `d` in Neogit opens the diff in Diffview
 		telescope = true,
