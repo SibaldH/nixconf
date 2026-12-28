@@ -17,7 +17,7 @@
 
   nixconf = {
     user = "jay";
-    hostName = "homeserver";
+    hostName = "testserver";
     tailnet = "tail928606.ts.net";
     domain = "a-cote.be";
   };

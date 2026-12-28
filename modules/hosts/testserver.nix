@@ -5,7 +5,7 @@
   ...
 }:
 {
-  flake.nixosConfigurations.homeserver = withSystem "x86_64-linux" (
+  flake.nixosConfigurations.testserver = withSystem "x86_64-linux" (
     { self', inputs', ... }:
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
@@ -21,9 +21,9 @@
         self.nixosModules.profile-server
         inputs.disko.nixosModules.disko
 
-        ./_homeserver/hardware.nix
-        ./_homeserver/configuration.nix
-        ./_homeserver/disko.nix
+        ./_testserver/hardware.nix
+        ./_testserver/configuration.nix
+        ./_testserver/disko.nix
       ];
     }
   );
