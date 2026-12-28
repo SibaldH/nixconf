@@ -38,10 +38,13 @@
         };
       };
 
+      # The tunnel's credentials JSON, in the host's secrets file.
+      sops.secrets.cloudflared-credentials.restartUnits = [ "cloudflared-tunnel-homeserver.service" ];
+
       services.cloudflared = {
         enable = true;
         tunnels.homeserver = {
-          credentialsFile = "/var/lib/secrets/cloudflared-homeserver.json";
+          credentialsFile = config.sops.secrets.cloudflared-credentials.path;
           # Only names listed here are public, everything else gets a 404.
           ingress = {
             ${domain} = "http://127.0.0.1:${toString port}";

@@ -23,7 +23,7 @@
         device = "//${nasHost}/${shareName}";
         fsType = "cifs";
         options = [
-          "credentials=/etc/nixos/smb-secrets"
+          "credentials=${config.sops.secrets.smb-credentials.path}"
           "uid=1000"
           "gid=100"
           "vers=2.0"
@@ -36,6 +36,9 @@
       };
     in
     {
+      # "username=...\npassword=..." in the host's secrets file.
+      sops.secrets.smb-credentials = { };
+
       boot.supportedFilesystems = [ "cifs" ];
 
       environment.systemPackages = with pkgs; [

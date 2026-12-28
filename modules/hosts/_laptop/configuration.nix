@@ -19,6 +19,8 @@
 
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
+  sops.defaultSopsFile = ../../../secrets/laptop.yaml;
+
   nixconf = {
     user = "jay";
     fullName = "Sibald Hulsemlans";

@@ -10,6 +10,8 @@
 
   services.qemuGuest.enable = true;
 
+  sops.defaultSopsFile = ../../../secrets/testserver.yaml;
+
   nixconf = {
     user = "jay";
     hostName = "testserver";
