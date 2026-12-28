@@ -36,6 +36,8 @@
           mini-nvim
           conform-nvim
           claudecode-nvim
+          neogit # git status / commit / push UI (lua/plugins/git.lua)
+          diffview-nvim # side-by-side diffs and file history
         ];
 
         # Tools on PATH for this neovim only. They go after the existing PATH,
