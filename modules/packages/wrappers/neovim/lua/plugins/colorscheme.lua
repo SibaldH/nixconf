@@ -1,4 +1,4 @@
--- Catppuccin Mocha, the same theme Zed uses. It ships highlight groups for
+-- Catppuccin Mocha. It ships highlight groups for
 -- treesitter captures and LSP semantic tokens, which the built-in default
 -- colorscheme mostly leaves plain.
 require("catppuccin").setup({

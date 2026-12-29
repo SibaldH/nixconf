@@ -3,7 +3,7 @@
   perSystem =
     { pkgs, lib, ... }:
     let
-      # Same theme as neovim (lua/plugins/colorscheme.lua) and Zed.
+      # Same theme as neovim (lua/plugins/colorscheme.lua).
       theme = "${pkgs.catppuccin.override { variant = "mocha"; }}/bat/Catppuccin Mocha.tmTheme";
     in
     {
