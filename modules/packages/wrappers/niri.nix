@@ -1,11 +1,10 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   perSystem =
     {
       pkgs,
       lib,
       self',
-      config,
       ...
     }:
     {

@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.nixosModules.profile-minimal =
-    { pkgs, self, ... }:
+    { pkgs, ... }:
     {
       imports = [
         ## base modules

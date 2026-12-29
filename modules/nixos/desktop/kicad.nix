@@ -1,4 +1,4 @@
-{ self, moduleWithSystem, ... }:
+{ moduleWithSystem, ... }:
 {
   flake.nixosModules.desktop-kicad = moduleWithSystem (
     { self', ... }:

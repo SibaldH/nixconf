@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # Document server for Nextcloud. nixpkgs doesn't package it yet, so it runs
   # from the official container image.
   flake.nixosModules.services-euro-office =

@@ -1,7 +1,6 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.services-spoolman =
     {
-      pkgs,
       config,
       ...
     }:

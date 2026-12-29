@@ -1,4 +1,4 @@
-{ self, ... }:
+{ ... }:
 {
   # System-wide git identity and SSH commit signing with the YubiKey.
   # ~/.gitconfig is read after /etc/gitconfig and wins, so trim it once this is live.

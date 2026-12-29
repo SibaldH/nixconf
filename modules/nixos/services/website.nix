@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # Public static website: visitor -> Cloudflare -> tunnel -> Caddy.
   # The server connects out to Cloudflare, so no ports are opened.
   flake.nixosModules.services-website =

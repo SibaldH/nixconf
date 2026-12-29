@@ -1,10 +1,6 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.hardware-audio =
-    {
-      pkgs,
-      config,
-      ...
-    }:
+    { ... }:
     {
       security.rtkit.enable = true;
       services.pipewire = {

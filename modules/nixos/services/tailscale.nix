@@ -1,7 +1,6 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.services-tailscale =
     {
-      pkgs,
       config,
       ...
     }:

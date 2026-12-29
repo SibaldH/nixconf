@@ -1,7 +1,7 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   perSystem =
-    { pkgs, system, ... }:
+    { system, ... }:
     let
       pkgs = import inputs.nixpkgs {
         inherit system;

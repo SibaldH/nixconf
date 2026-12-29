@@ -1,4 +1,4 @@
-{ self, ... }:
+{ ... }:
 {
   # Outgoing SSH: host aliases and pinned host keys, in /etc/ssh/ssh_config.
   # A ~/.ssh/config is read first and wins, so remove it once this is live.

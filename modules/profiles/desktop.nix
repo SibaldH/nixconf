@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.nixosModules.profile-desktop =
-    { pkgs, ... }:
+    { ... }:
     {
       imports = [
         self.nixosModules.profile-cli

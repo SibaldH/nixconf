@@ -1,9 +1,8 @@
-{ self, ... }:
+{ ... }:
 {
   flake.nixosModules.services-printing =
     {
       pkgs,
-      config,
       ...
     }:
     {

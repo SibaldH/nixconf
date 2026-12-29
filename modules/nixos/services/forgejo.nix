@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # Git hosting, only reachable over Tailscale: https://<fqdn>:3443
   # Git over SSH goes through the system sshd as the forgejo user.
   flake.nixosModules.services-forgejo =

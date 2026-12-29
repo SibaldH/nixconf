@@ -1,9 +1,8 @@
-{ self, ... }:
+{ ... }:
 
 {
   flake.nixosModules.base-plymouth =
     {
-      config,
       pkgs,
       ...
     }:

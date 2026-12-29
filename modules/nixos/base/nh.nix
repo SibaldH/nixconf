@@ -1,8 +1,7 @@
-{ self, ... }:
+{ ... }:
 {
   flake.nixosModules.base-nh =
     {
-      self,
       pkgs,
       config,
       ...

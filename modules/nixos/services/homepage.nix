@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # Start page with links to everything on this server: http://<hostName>
   flake.nixosModules.services-homepage =
     {

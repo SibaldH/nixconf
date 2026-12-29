@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.nixosModules.base-direnv =
-    { pkgs, ... }:
+    { ... }:
     {
       programs.direnv = {
         enable = true;

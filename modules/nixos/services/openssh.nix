@@ -1,8 +1,7 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.services-openssh =
     {
       pkgs,
-      config,
       ...
     }:
     {

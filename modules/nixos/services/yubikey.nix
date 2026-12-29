@@ -1,10 +1,9 @@
-{ self, input, ... }:
+{ ... }:
 
 {
   flake.nixosModules.services-yubikey =
     {
       pkgs,
-      config,
       ...
     }:
     {

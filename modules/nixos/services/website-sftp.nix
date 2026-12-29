@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ ... }: {
   # SFTP access to the website files, for the keys in nixconf.sftpKeys.
   # The main user uploads through this account too, so all files have one owner.
   # This account only sees /srv and can't run commands or reach other services.

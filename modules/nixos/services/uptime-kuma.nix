@@ -1,9 +1,6 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.services-uptime-kuma =
-    {
-      config,
-      ...
-    }:
+    { ... }:
     {
       services.uptime-kuma = {
         enable = true;

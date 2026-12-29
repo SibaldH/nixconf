@@ -1,14 +1,7 @@
-{
-  self,
-  ...
-}:
+{ ... }:
 {
   flake.nixosModules.base-nix =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
+    { ... }:
     {
       nix.settings = {
         experimental-features = [

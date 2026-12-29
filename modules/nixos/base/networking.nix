@@ -1,8 +1,6 @@
-{ self, ... }: {
+{ ... }: {
   flake.nixosModules.base-network =
     {
-      pkgs,
-      lib,
       config,
       ...
     }:
