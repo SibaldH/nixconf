@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.profile-workstation = moduleWithSystem (
-    { self', ... }:
+    { self', inputs', ... }:
 
     { pkgs, lib, ... }:
 
@@ -28,6 +28,7 @@
         self'.packages.zathura
         self'.packages.kicad
         self'.packages.snip
+        inputs'.study-buddy.packages.default
 
         pkgs.vlc
         pkgs.davinci-resolve

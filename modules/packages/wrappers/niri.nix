@@ -51,6 +51,15 @@
                 ];
                 open-on-workspace = "social";
               }
+              {
+                matches = [
+                  {
+                    app-id = "^study-buddy$";
+                    title = "^Quick note$";
+                  }
+                ];
+                open-floating = true;
+              }
             ];
 
             xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
@@ -147,6 +156,14 @@
               "Mod+B" = _: {
                 props.hotkey-overlay-title = "App Launcher (which-key)";
                 content.spawn = lib.getExe self'.packages.which-key-apps;
+              };
+
+              "Mod+N" = _: {
+                props.hotkey-overlay-title = "Quick note";
+                content.spawn = [
+                  "study-buddy"
+                  "note"
+                ];
               };
 
               "Mod+Shift+Q" = _: {

@@ -56,6 +56,11 @@ in
           desc = "KiCad";
           cmd = "kicad";
         }
+        {
+          key = "s";
+          desc = "Study Buddy";
+          cmd = "study-buddy";
+        }
       ];
     };
 }
