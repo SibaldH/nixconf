@@ -44,6 +44,7 @@
         pkgs.mpv
         pkgs.orca-slicer
         pkgs.mixxx
+        pkgs.prismlauncher
 
         pkgs.arduino-ide
         pkgs.tio
