@@ -409,11 +409,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798735326,
-        "narHash": "sha256-S9fvh9wHP2whKbL+gxHRJm23MN4/p0oHdoaTDDLZo8s=",
+        "lastModified": 1798834054,
+        "narHash": "sha256-DAip3jrc+UA/yQV2MO9QeVmUXhsOO5TgUETKJj+DFQ4=",
         "ref": "main",
-        "rev": "6a4f8087a4b4f6c49451bddd1d9d922b5c9d7812",
-        "revCount": 18,
+        "rev": "0b3f5d14cbf18b18958a4f45b8bb351a2e5b1200",
+        "revCount": 20,
         "type": "git",
         "url": "file:///home/jay/code/projects/study_buddy"
       },

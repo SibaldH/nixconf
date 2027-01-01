@@ -14,7 +14,7 @@ end = [
     "control-center"
 ]
 margin_edge = 10
-start = [ "launcher", "wallpaper", "workspaces", "media", "gamermode", "status_2" ]
+start = [ "launcher", "wallpaper", "workspaces", "media", "gamermode", "status_2", "study_buddy" ]
 
 # Let the shell own the notification sound so Do Not Disturb silences it too
 # (apps that play their own sound can't see DND; turn their in-app sounds off).
@@ -429,7 +429,8 @@ enabled = [
     "abuamar142/qr-share",
     "nilsonlinux/rss-notifier",
     "ahmedhossamdev/sticky-notes",
-    "tiobaka/vm-manager"
+    "tiobaka/vm-manager",
+    "sibaldh/study-buddy"
 ]
 
 [shell]
@@ -495,3 +496,6 @@ type = "aristides/udiskie:status"
 
 [widget.status_2]
 type = "tiobaka/vm-manager:status"
+
+[widget.study_buddy]
+type = "sibaldh/study-buddy:timer"
