@@ -20,8 +20,8 @@
     };
 
     noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
+      url = "github:noctalia-dev/noctalia/cachix";
+      # No nixpkgs.follows: overriding it changes the hash and misses the cache.
     };
 
     devenv = {
