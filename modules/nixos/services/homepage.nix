@@ -3,9 +3,11 @@
   flake.nixosModules.services-homepage =
     {
       config,
+      lib,
       ...
     }:
     let
+      inherit (config) services;
       inherit (config.nixconf) hostName;
       fqdn = "${hostName}.${config.nixconf.tailnet}";
       port = 3002;
@@ -39,10 +41,11 @@
         ];
 
         # href is opened by the browser, siteMonitor is checked from the server.
+        # Only services enabled on this host get a link.
         services = [
           {
-            "Apps" = [
-              {
+            "Apps" =
+              lib.optional services.nextcloud.enable {
                 "Nextcloud" = {
                   icon = "nextcloud.png";
                   href = "https://${fqdn}";
@@ -50,7 +53,7 @@
                   siteMonitor = "http://127.0.0.1:8080/status.php";
                 };
               }
-              {
+              ++ lib.optional services.forgejo.enable {
                 "Forgejo" = {
                   icon = "forgejo.png";
                   href = "https://${fqdn}:3443";
@@ -58,7 +61,7 @@
                   siteMonitor = "http://127.0.0.1:3000/api/healthz";
                 };
               }
-              {
+              ++ lib.optional services.spoolman.enable {
                 "Spoolman" = {
                   icon = "spoolman.png";
                   href = "http://${hostName}:7912";
@@ -66,19 +69,18 @@
                   siteMonitor = "http://127.0.0.1:7912/api/v1/health";
                 };
               }
-              {
+              ++ lib.optional services.caddy.enable {
                 "Website" = {
                   icon = "caddy.png";
                   href = "https://${config.nixconf.domain}";
                   description = "Public website";
                   siteMonitor = "https://${config.nixconf.domain}";
                 };
-              }
-            ];
+              };
           }
           {
-            "System" = [
-              {
+            "System" =
+              lib.optional services.uptime-kuma.enable {
                 "Uptime Kuma" = {
                   icon = "uptime-kuma.png";
                   href = "http://${hostName}:3001";
@@ -86,7 +88,7 @@
                   siteMonitor = "http://127.0.0.1:3001";
                 };
               }
-              {
+              ++ lib.optional (config.systemd.services ? nixos-updater-web) {
                 "Update server" = {
                   icon = "nixos.png";
                   href = "http://${hostName}:3003";
@@ -108,14 +110,15 @@
                   };
                 };
               }
-              {
-                "Tailscale" = {
-                  icon = "tailscale.png";
-                  href = "https://login.tailscale.com/admin/machines";
-                  description = "Devices and network";
-                };
-              }
-            ];
+              ++ [
+                {
+                  "Tailscale" = {
+                    icon = "tailscale.png";
+                    href = "https://login.tailscale.com/admin/machines";
+                    description = "Devices and network";
+                  };
+                }
+              ];
           }
         ];
       };
