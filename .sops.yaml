@@ -9,6 +9,7 @@ keys:
   # Hosts: each reads only its own file and common.yaml.
   - &laptop age1ahgwjp3xr4cj3zx2ytgn30kg4c8eghyaaspwptx37j9f8djmmcqq30k8rt
   - &testserver age19c5ltxc5drwuczle2jgnvk7z997hwafk7jd3qh47rd7t748xtuhsyzmndr
+  - &homeserver age1xzmtgvpe00g86qlsg7fmn30yhhmgx9wtnm54hn3sfhxdyjprxslspkvdu3
 
 creation_rules:
   - path_regex: secrets/laptop\.yaml$
@@ -17,6 +18,9 @@ creation_rules:
   - path_regex: secrets/testserver\.yaml$
     key_groups:
       - age: [*yubikey_blue, *yubikey_green, *testserver]
+  - path_regex: secrets/homeserver\.yaml$
+    key_groups:
+      - age: [*yubikey_blue, *yubikey_green, *homeserver]
   - path_regex: secrets/common\.yaml$
     key_groups:
-      - age: [*yubikey_blue, *yubikey_green, *laptop, *testserver]
+      - age: [*yubikey_blue, *yubikey_green, *laptop, *testserver, *homeserver]
